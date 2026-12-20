@@ -22,6 +22,8 @@ import (
 	fakeextensionsv1alpha1 "istio.io/client-go/pkg/clientset/versioned/typed/extensions/v1alpha1/fake"
 	networkingv1 "istio.io/client-go/pkg/clientset/versioned/typed/networking/v1"
 	fakenetworkingv1 "istio.io/client-go/pkg/clientset/versioned/typed/networking/v1/fake"
+	networkingv1alpha1 "istio.io/client-go/pkg/clientset/versioned/typed/networking/v1alpha1"
+	fakenetworkingv1alpha1 "istio.io/client-go/pkg/clientset/versioned/typed/networking/v1alpha1/fake"
 	networkingv1alpha3 "istio.io/client-go/pkg/clientset/versioned/typed/networking/v1alpha3"
 	fakenetworkingv1alpha3 "istio.io/client-go/pkg/clientset/versioned/typed/networking/v1alpha3/fake"
 	networkingv1beta1 "istio.io/client-go/pkg/clientset/versioned/typed/networking/v1beta1"
@@ -94,6 +96,11 @@ var (
 // ExtensionsV1alpha1 retrieves the ExtensionsV1alpha1Client
 func (c *Clientset) ExtensionsV1alpha1() extensionsv1alpha1.ExtensionsV1alpha1Interface {
 	return &fakeextensionsv1alpha1.FakeExtensionsV1alpha1{Fake: &c.Fake}
+}
+
+// NetworkingV1alpha1 retrieves the NetworkingV1alpha1Client
+func (c *Clientset) NetworkingV1alpha1() networkingv1alpha1.NetworkingV1alpha1Interface {
+	return &fakenetworkingv1alpha1.FakeNetworkingV1alpha1{Fake: &c.Fake}
 }
 
 // NetworkingV1alpha3 retrieves the NetworkingV1alpha3Client

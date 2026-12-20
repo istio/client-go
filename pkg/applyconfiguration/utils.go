@@ -19,6 +19,7 @@ package applyconfiguration
 import (
 	v1alpha1 "istio.io/client-go/pkg/apis/extensions/v1alpha1"
 	networkingv1 "istio.io/client-go/pkg/apis/networking/v1"
+	networkingv1alpha1 "istio.io/client-go/pkg/apis/networking/v1alpha1"
 	v1alpha3 "istio.io/client-go/pkg/apis/networking/v1alpha3"
 	v1beta1 "istio.io/client-go/pkg/apis/networking/v1beta1"
 	securityv1 "istio.io/client-go/pkg/apis/security/v1"
@@ -28,6 +29,7 @@ import (
 	extensionsv1alpha1 "istio.io/client-go/pkg/applyconfiguration/extensions/v1alpha1"
 	metav1 "istio.io/client-go/pkg/applyconfiguration/meta/v1"
 	applyconfigurationnetworkingv1 "istio.io/client-go/pkg/applyconfiguration/networking/v1"
+	applyconfigurationnetworkingv1alpha1 "istio.io/client-go/pkg/applyconfiguration/networking/v1alpha1"
 	networkingv1alpha3 "istio.io/client-go/pkg/applyconfiguration/networking/v1alpha3"
 	networkingv1beta1 "istio.io/client-go/pkg/applyconfiguration/networking/v1beta1"
 	applyconfigurationsecurityv1 "istio.io/client-go/pkg/applyconfiguration/security/v1"
@@ -73,6 +75,10 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &applyconfigurationnetworkingv1.WorkloadEntryApplyConfiguration{}
 	case networkingv1.SchemeGroupVersion.WithKind("WorkloadGroup"):
 		return &applyconfigurationnetworkingv1.WorkloadGroupApplyConfiguration{}
+
+		// Group=networking.istio.io, Version=v1alpha1
+	case networkingv1alpha1.SchemeGroupVersion.WithKind("InboundTrafficPolicy"):
+		return &applyconfigurationnetworkingv1alpha1.InboundTrafficPolicyApplyConfiguration{}
 
 		// Group=networking.istio.io, Version=v1alpha3
 	case v1alpha3.SchemeGroupVersion.WithKind("DestinationRule"):
