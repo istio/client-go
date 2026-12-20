@@ -3,7 +3,7 @@ module istio.io/client-go
 go 1.25.0
 
 require (
-	istio.io/api v1.31.6-0.20261216012626-8670ed8fe61a
+	istio.io/api v1.31.7-0.20261220133908-e3672f6e975f
 	k8s.io/apimachinery v0.35.0
 	k8s.io/client-go v0.35.0
 	sigs.k8s.io/structured-merge-diff/v4 v4.7.0
